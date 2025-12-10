@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light mode - Agricultural theme */
+    --background: 0 0% 100%;
+    --foreground: 120 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 30% 15%;
+
+    /* Primary: Forest Green #228B22 */
+    --primary: 120 61% 34%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Earth Brown #8B4513 */
+    --secondary: 25 76% 31%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 120 20% 95%;
+    --muted-foreground: 120 10% 45%;
+
+    /* Accent: Bright Orange #FF8C00 */
+    --accent: 33 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 20% 88%;
+    --input: 120 20% 90%;
+    --ring: 120 61% 34%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 120 20% 98%;
+    --sidebar-foreground: 120 30% 20%;
+    --sidebar-primary: 120 61% 34%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 120 20% 95%;
+    --sidebar-accent-foreground: 120 30% 20%;
+    --sidebar-border: 120 20% 88%;
+    --sidebar-ring: 120 61% 34%;
+
+    /* Custom agricultural colors */
+    --success: 120 61% 34%;
+    --warning: 33 100% 50%;
+    --info: 200 70% 50%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(120 61% 34%), hsl(120 61% 44%));
+    --gradient-accent: linear-gradient(135deg, hsl(33 100% 50%), hsl(33 100% 60%));
+  }
+
+  .dark {
+    /* Dark mode - Agricultural theme */
+    --background: 120 20% 8%;
+    --foreground: 120 10% 95%;
+
+    --card: 120 20% 10%;
+    --card-foreground: 120 10% 95%;
+
+    --popover: 120 20% 10%;
+    --popover-foreground: 120 10% 95%;
+
+    /* Primary: Lighter Forest Green for dark mode */
+    --primary: 120 61% 44%;
+    --primary-foreground: 120 20% 8%;
+
+    /* Secondary: Lighter Earth Brown for dark mode */
+    --secondary: 25 60% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 120 20% 15%;
+    --muted-foreground: 120 10% 65%;
+
+    /* Accent: Bright Orange */
+    --accent: 33 100% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 20% 18%;
+    --input: 120 20% 18%;
+    --ring: 120 61% 44%;
+
+    --sidebar-background: 120 20% 10%;
+    --sidebar-foreground: 120 10% 90%;
+    --sidebar-primary: 120 61% 44%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 120 20% 15%;
+    --sidebar-accent-foreground: 120 10% 90%;
+    --sidebar-border: 120 20% 18%;
+    --sidebar-ring: 120 61% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Leaflet CSS fixes for proper theming */
+.leaflet-container {
+  background: hsl(var(--background));
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  background: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-radius: var(--radius);
+}
+
+.leaflet-popup-tip {
+  background: hsl(var(--card));
+}
+
+.leaflet-control-attribution {
+  background: hsl(var(--card) / 0.8);
+  color: hsl(var(--muted-foreground));
+}
